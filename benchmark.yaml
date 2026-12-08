@@ -67,7 +67,7 @@ stages:
           url: https://github.com/omni-training/datasets
           commit: 7604613
         parameters:
-          - dataset_name: ["cb"]
+          - dataset_name: ["sc-mix", "cb"]
           # - dataset_name: ["sc-mix", "be1", "cb", "1.3m"]
   - id: PIPELINE
     inputs:
@@ -125,6 +125,9 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: brisc
         name: run python pipelines
         software_environment: brisc
