@@ -65,9 +65,9 @@ stages:
         software_environment: r_datasets
         repository:
           url: https://github.com/omni-training/datasets
-          commit: 7604613
+          commit: upgrade-r
         parameters:
-          - dataset_name: ["sc-mix"]
+          - dataset_name: ["sc-mix", "cb"]
           # - dataset_name: ["sc-mix", "be1", "cb", "1.3m"]
   - id: PIPELINE
     inputs:
@@ -90,7 +90,7 @@ stages:
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: 5cb4ebb
+          commit: pilot-seed
         parameters:
           - method_name: ["osca"]
             d_cluster: [0]
@@ -98,12 +98,47 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
+      - id: seurat
+        name: run R pipelines
+        software_environment: r_pipelines
+        repository:
+          url: https://github.com/omni-training/pipelines-r
+          commit: pilot-seed
+        parameters:
+          - method_name: ["seurat"]
+            d_cluster: [0]
+            filter: ["manual"]
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
+      - id: scrapper
+        name: run R pipelines
+        software_environment: r_pipelines
+        repository:
+          url: https://github.com/omni-training/pipelines-r
+          commit: pilot-seed
+        parameters:
+          - method_name: ["scrapper"]
+            d_cluster: [0]
+            filter: ["manual"]
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: bixverse
         name: run R pipelines
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: 5cb4ebb
+          commit: pilot-seed
         parameters:
           - method_name: ["bixverse"]
             d_cluster: [0]
@@ -111,12 +146,15 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: scanpy
         name: run python pipelines
         software_environment: scanpy
         repository:
           url: https://github.com/omni-training/pipelines-py
-          commit: b2b787f
+          commit: pilot-seed
           entrypoint: scanpy
         parameters:
           - method_name: ["scanpy"]
@@ -125,12 +163,15 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: brisc
         name: run python pipelines
         software_environment: brisc
         repository:
           url: https://github.com/omni-training/pipelines-py
-          commit: b2b787f
+          commit: pilot-seed
           entrypoint: brisc
         parameters:
           - d_cluster: [0]
@@ -138,6 +179,9 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
   - id: METRIC
     inputs:
       - data_clusters_truth
