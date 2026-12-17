@@ -94,7 +94,7 @@ stages:
         parameters:
           - method_name: ["osca"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
@@ -110,7 +110,7 @@ stages:
         parameters:
           - method_name: ["seurat"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
@@ -126,7 +126,7 @@ stages:
         parameters:
           - method_name: ["scrapper"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
@@ -142,7 +142,7 @@ stages:
         parameters:
           - method_name: ["bixverse"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
