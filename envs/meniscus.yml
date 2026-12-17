@@ -1,0 +1,19 @@
+name: meniscus
+# Meniscus (embedding) + FISSURE (clustering), used on CPU and GPU.
+# conda-forge picks the CUDA build of pytorch on a host whose driver exposes
+# __cuda, and the CPU build elsewhere, so one env serves both modules.
+# meniscus-sc is pinned exactly: run-meniscus.py calls its internal functions.
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch=2.14.1
+  - numpy
+  - scipy
+  - numba
+  - pandas
+  - anndata
+  - pip
+  - pip:
+      - meniscus-sc==0.5.2
+      - fissure-cluster==0.4.1
