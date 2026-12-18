@@ -243,7 +243,7 @@ stages:
         software_environment: metrics
         repository:
           url: https://github.com/omni-training/metrics
-          commit: add-gather
+          commit: main
           entrypoint: compute
 
   - id: GATHER
