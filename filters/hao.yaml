@@ -1,0 +1,4 @@
+picks:
+  DATA: {hao: all}             # just Hao 
+  PIPELINE: {'*': first}       # just first parameter set
+  METRIC: {'*': all}           # do metrics 
