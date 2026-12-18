@@ -1,0 +1,25 @@
+# Minimal slice of benchmark.yaml that still touches every module: one dataset,
+# the first parameter combination of each pipeline, then metrics and gather.
+#
+#   ob run benchmark.yaml --filter minimal-all.obfilter.yaml --unpinned -c 2
+#
+# "first" keeps only the first parameter combination of a module:
+#   datasets_r -> dataset_name: sc-mix
+#   pipelines  -> seed_pca/seed_knn/seed_graphclust all 42
+#
+# meniscus_gpu is left out: a filter overrides --with-capability, so naming it
+# here would run the CUDA module even on a machine without a GPU. Uncomment it
+# on a GPU host.
+picks:
+  DATA: {'*': all}
+  PIPELINE:
+    osca: first
+    seurat: first
+    scrapper: first
+    bixverse: first
+    scanpy: first
+    brisc: first
+    meniscus_cpu: first
+    # meniscus_gpu: first
+  METRIC: {'*': all}
+  GATHER: {'*': all}

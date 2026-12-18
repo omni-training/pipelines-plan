@@ -28,6 +28,9 @@ software_environments:
   brisc:
     name: conda env for brisc
     conda: envs/brisc.yml
+  meniscus:
+    name: conda env for meniscus + fissure (CPU or CUDA pytorch)
+    conda: envs/meniscus.yml
   metrics:
     name: conda env for Python + metrics packages
     conda: envs/metrics.yml
@@ -65,9 +68,9 @@ stages:
         software_environment: r_datasets
         repository:
           url: https://github.com/omni-training/datasets
-          commit: 7604613
+          commit: upgrade-r
         parameters:
-          - dataset_name: ["sc-mix"]
+          - dataset_name: ["sc-mix", "cb"]
           # - dataset_name: ["sc-mix", "be1", "cb", "1.3m"]
   - id: PIPELINE
     inputs:
@@ -90,33 +93,71 @@ stages:
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: 5cb4ebb
+          commit: pilot-seed
         parameters:
           - method_name: ["osca"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
+      - id: seurat
+        name: run R pipelines
+        software_environment: r_pipelines
+        repository:
+          url: https://github.com/omni-training/pipelines-r
+          commit: pilot-seed
+        parameters:
+          - method_name: ["seurat"]
+            d_cluster: [0]
+            filter: "manual"
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
+      - id: scrapper
+        name: run R pipelines
+        software_environment: r_pipelines
+        repository:
+          url: https://github.com/omni-training/pipelines-r
+          commit: pilot-seed
+        parameters:
+          - method_name: ["scrapper"]
+            d_cluster: [0]
+            filter: "manual"
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: bixverse
         name: run R pipelines
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: 5cb4ebb
+          commit: pilot-seed
         parameters:
           - method_name: ["bixverse"]
             d_cluster: [0]
-            filter: ["manual"]
+            filter: "manual"
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: scanpy
         name: run python pipelines
         software_environment: scanpy
         repository:
           url: https://github.com/omni-training/pipelines-py
-          commit: b2b787f
+          commit: pilot-seed
           entrypoint: scanpy
         parameters:
           - method_name: ["scanpy"]
@@ -125,12 +166,15 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
       - id: brisc
         name: run python pipelines
         software_environment: brisc
         repository:
           url: https://github.com/omni-training/pipelines-py
-          commit: b2b787f
+          commit: pilot-seed
           entrypoint: brisc
         parameters:
           - d_cluster: [0]
@@ -138,6 +182,51 @@ stages:
             n_comp: [30]
             n_neig: [20]
             n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42, 2026]
+            seed_graphclust: [42, 2026]
+      # Meniscus embedding + FISSURE clustering (no ambient/doublet steps).
+      # n_neig, seed_knn, seed_graphclust are accepted but unused (FISSURE
+      # picks its own kNN size and is deterministic). n_comp: 0 = Meniscus'
+      # automatic K*.
+      - id: meniscus_cpu
+        name: run meniscus + fissure (CPU)
+        software_environment: meniscus
+        repository:
+          url: https://github.com/omni-training/pipelines-py
+          commit: pilot-seed
+          entrypoint: meniscus
+        parameters:
+          - method_name: ["meniscus"]
+            d_cluster: [0]
+            filter: "manual"
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42]
+            seed_graphclust: [42]
+            device: "cpu"
+      # GPU variant: pruned from the DAG unless run with `--with-capability gpu`
+      - id: meniscus_gpu
+        name: run meniscus + fissure (GPU)
+        software_environment: meniscus
+        requires_capabilities: [gpu]
+        repository:
+          url: https://github.com/omni-training/pipelines-py
+          commit: pilot-seed
+          entrypoint: meniscus
+        parameters:
+          - method_name: ["meniscus"]
+            d_cluster: [0]
+            filter: "manual"
+            n_comp: [30]
+            n_neig: [20]
+            n_hvg: [1500]
+            seed_pca: [42, 2026]
+            seed_knn: [42]
+            seed_graphclust: [42]
+            device: "cuda"
   - id: METRIC
     inputs:
       - data_clusters_truth
@@ -154,7 +243,7 @@ stages:
         software_environment: metrics
         repository:
           url: https://github.com/omni-training/metrics
-          commit: 8148922
+          commit: main
           entrypoint: compute
 
   - id: GATHER
@@ -172,7 +261,7 @@ stages:
         software_environment: "r_gather"
         repository:
           url: https://github.com/omni-training/metrics
-          commit: 8148922
+          commit: main
           entrypoint: gather
 
  

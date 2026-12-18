@@ -1,0 +1,13 @@
+# Minimal smoke-test slice of benchmark.yaml: one dataset, one pipeline, one
+# parameter combination, then metrics and gather.
+#
+#   ob run benchmark.yaml --filter minimal.yaml --unpinned -c 2
+#
+# "first" keeps only the first parameter combination of a module:
+#   datasets_r -> dataset_name: sc-mix
+#   scrapper   -> seed_pca/seed_knn/seed_graphclust all 42
+picks:
+  DATA: {datasets_r: first}
+  PIPELINE: {scrapper: first}
+  METRIC: {'*': all}
+  GATHER: {'*': all}
