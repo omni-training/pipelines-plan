@@ -1,1 +1,5 @@
 ob run benchmark.yaml --cores 4 --unpinned --until METRIC --continue-on-error
+
+ob run benchmark.yaml --filter filters/minimal.yaml --unpinned -c 2
+
+
